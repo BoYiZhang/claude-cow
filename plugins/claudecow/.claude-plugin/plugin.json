@@ -1,0 +1,20 @@
+{
+  "name": "claudecow",
+  "description": "Install the ClaudeCow hook and open the ClaudeCow macOS app.",
+  "version": "1.0.0",
+  "author": {
+    "name": "zhangboyi",
+    "email": "zhangboyi@apache.org"
+  },
+  "homepage": "https://github.com/BoYiZhang/claude-cow",
+  "repository": "https://github.com/BoYiZhang/claude-cow",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "macos",
+    "terminal",
+    "hooks",
+    "session",
+    "menubar"
+  ]
+}

@@ -1,4 +1,5 @@
 import AppKit
+import ClaudeCowCore
 import SwiftUI
 
 /// 仅用于开发预览：设置 `CLAUDECOW_RENDER_UI=<目录>` 时，
@@ -12,6 +13,17 @@ enum UIPreviewRenderer {
         }
         let base = URL(fileURLWithPath: directory, isDirectory: true)
         try? FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
+
+        // 预览使用脱敏示例状态，避免把真实会话、终端或权限状态带进截图。
+        model.hookInstalled = true
+        model.availableTerminals = [.iterm2, .appleTerminal]
+        model.automationStatuses = [.iterm2: .allowed, .appleTerminal: .allowed]
+        model.todayTokenUsage = TokenUsage(
+            inputTokens: 12_345,
+            outputTokens: 4_567,
+            cacheWriteTokens: 3_000,
+            cacheReadTokens: 80_000
+        )
 
         // M1 定稿后只有一种扁平列表，只渲染这一份面板预览。
         render(

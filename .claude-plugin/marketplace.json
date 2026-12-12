@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "claudecow",
+  "version": "1.0.0",
+  "description": "ClaudeCow: a macOS menu-bar dashboard for Claude Code sessions.",
+  "owner": {
+    "name": "zhangboyi",
+    "email": "zhangboyi@apache.org"
+  },
+  "plugins": [
+    {
+      "name": "claudecow",
+      "version": "1.0.0",
+      "description": "Install the ClaudeCow hook and open the ClaudeCow macOS app.",
+      "author": {
+        "name": "zhangboyi",
+        "email": "zhangboyi@apache.org"
+      },
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/BoYiZhang/claude-cow.git",
+        "path": "plugins/claudecow",
+        "ref": "main"
+      },
+      "category": "productivity"
+    }
+  ]
+}
