@@ -3,7 +3,7 @@
 > macOS 菜单栏里的 Claude Code 会话面板：查看活跃/已完成会话、跳回终端、恢复会话，并展示今日 Token 用量。
 
 <p align="center">
-  <img src="docs/images/demo-v2.gif" width="440" alt="ClaudeCow 演示：气泡角标、会话列表、悬停高亮、双击聚焦与恢复、今日 Token">
+  <img src="docs/images/demo-v3.gif" width="440" alt="ClaudeCow 演示：气泡角标、会话列表、悬停高亮、双击聚焦与恢复、今日 Token">
 </p>
 
 [English](README.en.md) · [MIT License](LICENSE) · [最新 Release](https://github.com/BoYiZhang/claude-cow/releases/latest)
