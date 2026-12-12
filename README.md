@@ -3,8 +3,7 @@
 > macOS 菜单栏里的 Claude Code 会话面板：查看活跃/已完成会话、跳回终端、恢复会话，并展示今日 Token 用量。
 
 <p align="center">
-  <img src="docs/images/bubble.png" width="96" alt="ClaudeCow 气泡">
-  <img src="docs/images/dashboard.png" width="320" alt="ClaudeCow 仪表盘">
+  <img src="docs/images/demo.gif" width="440" alt="ClaudeCow 演示：气泡角标、会话列表、悬停高亮、双击聚焦与恢复、今日 Token">
 </p>
 
 [English](README.en.md) · [MIT License](LICENSE) · [最新 Release](https://github.com/BoYiZhang/claude-cow/releases/latest)
@@ -12,10 +11,6 @@
 ## 为什么用它
 
 Claude Code 的会话散落在多个终端窗口和标签里：找会话靠记忆，恢复要翻历史，用量也不直观。ClaudeCow 用一个常驻菜单栏面板把会话集中起来。
-
-## 演示
-
-![ClaudeCow 动画演示](docs/images/demo.gif)
 
 ## 功能
 
@@ -30,9 +25,6 @@ Claude Code 的会话散落在多个终端窗口和标签里：找会话靠记�
 | --- | --- | --- | --- | --- |
 | iTerm2 | ✅ | ✅ | ✅ | ✅ |
 | Terminal.app | ✅ | ✅ | ✅ | ✅ |
-| Warp / VS Code 等 | ✅（Hook） | — | — | 仅进程存活判断 |
-
-未适配终端仍会出现在面板中，但只能按 `claude` 进程存活判断；双击不会聚焦或恢复。
 
 ## 快速开始
 
@@ -85,8 +77,6 @@ bash scripts/install.sh
 | 底部 Token | `Token   in … · out … · total … · cache …%` |
 | 设置 | 外观、面板行为、默认模型、Hook 采集、日志、数据目录 |
 | 日志 | 运行与 Hook 诊断日志；不记录 prompt 原文 |
-
-![ClaudeCow 仪表盘](docs/images/dashboard.png)
 
 ## 今日 Token
 

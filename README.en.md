@@ -3,8 +3,7 @@
 > A macOS menu-bar dashboard for Claude Code sessions: see active/finished sessions, jump back to the terminal, resume them, and check today's token usage.
 
 <p align="center">
-  <img src="docs/images/bubble.png" width="96" alt="ClaudeCow bubble">
-  <img src="docs/images/dashboard.png" width="320" alt="ClaudeCow dashboard">
+  <img src="docs/images/demo.gif" width="440" alt="ClaudeCow demo: badge, session list, hover highlight, double-click focus and resume, today's tokens">
 </p>
 
 [中文](README.md) · [MIT License](LICENSE) · [Latest release](https://github.com/BoYiZhang/claude-cow/releases/latest)
@@ -12,10 +11,6 @@
 ## Why
 
 Claude Code sessions end up scattered across terminal windows and tabs. ClaudeCow keeps them in one always-available menu-bar panel so you can find a session, focus it, resume it, and see how many tokens you have used today.
-
-## Demo
-
-![ClaudeCow animated demo](docs/images/demo.gif)
 
 ## Features
 
@@ -30,9 +25,6 @@ Claude Code sessions end up scattered across terminal windows and tabs. ClaudeCo
 | --- | --- | --- | --- | --- |
 | iTerm2 | ✅ | ✅ | ✅ | ✅ |
 | Terminal.app | ✅ | ✅ | ✅ | ✅ |
-| Warp / VS Code, etc. | ✅ (Hook) | — | — | Process liveness only |
-
-Unsupported terminals still appear in the panel, but only their `claude` process liveness can be checked; focus and resume are unavailable.
 
 ## Quick start
 
