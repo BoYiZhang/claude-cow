@@ -49,10 +49,17 @@ Unsupported terminals still appear in the panel, but only their `claude` process
 
 ### Download a release (recommended)
 
-1. Open the [latest release](https://github.com/BoYiZhang/claude-cow/releases/latest) and download `ClaudeCow-v1.0.0.zip`.
-2. Unzip and move `ClaudeCow.app` to `~/Applications`.
-3. Open the app and enable **Hook capture** and **Launch at login** in **Settings → Behavior**.
-4. Allow control of iTerm2 / Terminal.app when macOS asks.
+Open the [latest release](https://github.com/BoYiZhang/claude-cow/releases/latest) and pick the build for your Mac:
+
+| Mac | Download |
+| --- | --- |
+| Apple Silicon (M1–M4) | `ClaudeCow-v1.0.0-arm64.zip` |
+| Intel | `ClaudeCow-v1.0.0-x86_64.zip` |
+| Not sure | `ClaudeCow-v1.0.0-universal.zip` |
+
+1. Unzip and move `ClaudeCow.app` to `~/Applications`.
+2. Open the app and enable **Hook capture** and **Launch at login** in **Settings → Behavior**.
+3. Allow control of iTerm2 / Terminal.app when macOS asks.
 
 > Releases are ad-hoc signed. If Gatekeeper blocks the app, right-click the app → Open, or build from source.
 
@@ -125,7 +132,8 @@ The plugin only installs the hook; the GUI app is still required:
 ```bash
 swift build
 swift test
-bash scripts/build-app.sh   # universal2: x86_64 + arm64
+bash scripts/build-app.sh        # universal2 app
+bash scripts/build-archives.sh   # universal / x86_64 / arm64 zip
 ```
 
 - Sources: `Sources/ClaudeCow` (AppKit / SwiftUI) and `Sources/ClaudeCowCore` (sessions, terminals, tokens).

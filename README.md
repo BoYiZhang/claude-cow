@@ -49,10 +49,17 @@ Claude Code 的会话散落在多个终端窗口和标签里：找会话靠记�
 
 ### 下载 Release（推荐）
 
-1. 打开[最新 Release](https://github.com/BoYiZhang/claude-cow/releases/latest)，下载 `ClaudeCow-v1.0.0.zip`。
-2. 解压后把 `ClaudeCow.app` 放到 `~/Applications`。
-3. 打开 App，在「设置 → 行为」中开启「Hook 采集」和「开机启动」。
-4. 按系统提示允许控制 iTerm2 / Terminal.app。
+打开[最新 Release](https://github.com/BoYiZhang/claude-cow/releases/latest)，按芯片选择：
+
+| 芯片 | 下载 |
+| --- | --- |
+| Apple Silicon（M1–M4） | `ClaudeCow-v1.0.0-arm64.zip` |
+| Intel | `ClaudeCow-v1.0.0-x86_64.zip` |
+| 不确定 | `ClaudeCow-v1.0.0-universal.zip` |
+
+1. 解压后把 `ClaudeCow.app` 放到 `~/Applications`。
+2. 打开 App，在「设置 → 行为」中开启「Hook 采集」和「开机启动」。
+3. 按系统提示允许控制 iTerm2 / Terminal.app。
 
 > Release 使用 ad-hoc 签名；如果 macOS 拦截，右键 App → 打开，或从源码构建。
 
@@ -127,7 +134,8 @@ bash scripts/install.sh
 ```bash
 swift build
 swift test
-bash scripts/build-app.sh   # universal2: x86_64 + arm64
+bash scripts/build-app.sh        # universal2 app
+bash scripts/build-archives.sh   # universal / x86_64 / arm64 zip
 ```
 
 - 源码：`Sources/ClaudeCow`（AppKit / SwiftUI）、`Sources/ClaudeCowCore`（会话、终端、Token）。

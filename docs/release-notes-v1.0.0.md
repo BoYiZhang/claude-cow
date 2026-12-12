@@ -11,9 +11,16 @@ First public release.
 
 ## Install
 
-1. Download `ClaudeCow-v1.0.0.zip`.
-2. Unzip and move `ClaudeCow.app` to `~/Applications`.
-3. Open the app, enable **Hook capture** and **Launch at login**, and allow control of iTerm2 / Terminal.app when macOS asks.
+Download the build for your Mac:
+
+| Mac | Download |
+| --- | --- |
+| Apple Silicon (M1–M4) | `ClaudeCow-v1.0.0-arm64.zip` |
+| Intel | `ClaudeCow-v1.0.0-x86_64.zip` |
+| Not sure | `ClaudeCow-v1.0.0-universal.zip` |
+
+1. Unzip and move `ClaudeCow.app` to `~/Applications`.
+2. Open the app, enable **Hook capture** and **Launch at login**, and allow control of iTerm2 / Terminal.app when macOS asks.
 
 ## Claude Code plugin (optional)
 
