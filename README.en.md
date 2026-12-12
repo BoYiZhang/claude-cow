@@ -3,7 +3,7 @@
 > A macOS menu-bar dashboard for Claude Code sessions: see active/finished sessions, jump back to the terminal, resume them, and check today's token usage.
 
 <p align="center">
-  <img src="docs/images/demo.gif" width="440" alt="ClaudeCow demo: badge, session list, hover highlight, double-click focus and resume, today's tokens">
+  <img src="docs/images/demo-v2.gif" width="440" alt="ClaudeCow demo: badge, session list, hover highlight, double-click focus and resume, today's tokens">
 </p>
 
 [中文](README.md) · [MIT License](LICENSE) · [Latest release](https://github.com/BoYiZhang/claude-cow/releases/latest)
