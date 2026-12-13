@@ -66,6 +66,7 @@ enum UIPreviewRenderer {
             BubbleView(
                 model: model,
                 theme: theme,
+                interaction: BubbleInteraction(),
                 onOpenSettings: {},
                 onOpenLogs: {},
                 onQuit: {}

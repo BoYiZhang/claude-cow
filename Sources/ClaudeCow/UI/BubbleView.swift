@@ -1,9 +1,12 @@
 import SwiftUI
 
 /// 56×56 悬浮气泡内容：机器人图标 + 活跃角标 + 右键菜单。
+///
+/// 点击与拖动由宿主视图 BubbleHostingView 处理；这里只监听点击次数做弹跳动画。
 struct BubbleView: View {
     @ObservedObject var model: AppModel
     @ObservedObject var theme: ThemeManager
+    @ObservedObject var interaction: BubbleInteraction
 
     var onOpenSettings: () -> Void
     var onOpenLogs: () -> Void
@@ -26,15 +29,13 @@ struct BubbleView: View {
             accent: Color(red: 0.851, green: 0.467, blue: 0.341)
         )
         .frame(width: 56, height: 56)
-        .contentShape(Rectangle())
-        .onTapGesture {
-            // 点击前先弹一下，再切换面板。
-            bounceTrigger += 1
-            model.togglePanel()
-        }
         .onHover { hovered = $0 }
         .contextMenu { contextMenu }
         .onAppear { lastActiveCount = activeCount }
+        // 单击（含首次点击）时先弹一下，再由 AppDelegate 切换面板。
+        .onChange(of: interaction.clickCount) { _ in
+            bounceTrigger += 1
+        }
         .onChange(of: activeCount) { value in
             if value > lastActiveCount {
                 bounceTrigger += 1

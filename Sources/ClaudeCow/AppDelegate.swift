@@ -25,6 +25,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
     private var launchMenuItem: NSMenuItem?
 
     private let placementStore = ScreenPlacementStore()
+    private let bubbleInteraction = BubbleInteraction()
     private var cancellables: Set<AnyCancellable> = []
 
     private var globalClickMonitor: Any?
@@ -139,13 +140,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         let view = BubbleView(
             model: model,
             theme: theme,
+            interaction: bubbleInteraction,
             onOpenSettings: { [weak self] in self?.showSettings() },
             onOpenLogs: { [weak self] in self?.showLogs() },
             onQuit: { [weak self] in self?.quit() }
         )
-        let hostingView = NSHostingView(rootView: view)
+        let hostingView = BubbleHostingView(rootView: view)
         hostingView.frame = NSRect(origin: .zero, size: size)
         hostingView.autoresizingMask = [.width, .height]
+        // 宿主视图判定为单击时：记一次点击（触发弹跳动画）并切换面板。
+        hostingView.onClick = { [weak self] in
+            guard let self else { return }
+            self.bubbleInteraction.registerClick()
+            self.model?.togglePanel()
+        }
 
         panel.contentView = hostingView
         panel.setContentSize(size)

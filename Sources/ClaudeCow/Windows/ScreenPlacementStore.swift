@@ -1,4 +1,5 @@
 import AppKit
+import ClaudeCowCore
 import Foundation
 
 /// 气泡位置的多屏持久化：按屏幕 UUID 保存 `{screenUUID, x, y}` 到 UserDefaults suite。
@@ -48,10 +49,11 @@ final class ScreenPlacementStore {
 
         if let placement {
             // 屏幕 UUID 匹配或回退主屏后，都把记录坐标 clamp 进当前 visibleFrame。
-            return clamped(
+            return BubbleDragGeometry.clampedOrigin(
                 CGPoint(x: placement.x, y: placement.y),
                 size: size,
-                visibleFrame: screen.visibleFrame
+                visibleFrame: screen.visibleFrame,
+                margin: Self.margin
             )
         }
         return defaultOrigin(size: size, visibleFrame: screen.visibleFrame)
@@ -67,18 +69,6 @@ final class ScreenPlacementStore {
     private func screen(containingCenterOf frame: CGRect) -> NSScreen? {
         let center = CGPoint(x: frame.midX, y: frame.midY)
         return NSScreen.screens.first { $0.frame.contains(center) } ?? NSScreen.main
-    }
-
-    private func clamped(_ origin: CGPoint, size: CGSize, visibleFrame: CGRect) -> CGPoint {
-        let margin = Self.margin
-        let minX = visibleFrame.minX + margin
-        let maxX = visibleFrame.maxX - margin - size.width
-        let minY = visibleFrame.minY + margin
-        let maxY = visibleFrame.maxY - margin - size.height
-
-        let x = maxX >= minX ? min(max(origin.x, minX), maxX) : visibleFrame.minX
-        let y = maxY >= minY ? min(max(origin.y, minY), maxY) : visibleFrame.minY
-        return CGPoint(x: x, y: y)
     }
 
     private func defaultOrigin(size: CGSize, visibleFrame: CGRect) -> CGPoint {

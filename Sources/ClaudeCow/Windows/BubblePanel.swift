@@ -2,8 +2,9 @@ import AppKit
 
 /// 56×56 无边框悬浮气泡窗口。
 ///
-/// 非激活、始终置顶、加入所有 Space；拖动由窗口原生 background dragging 处理，
-/// 位置持久化与点击判定在 `AppDelegate` / `BubbleView` 侧完成。
+/// 非激活、始终置顶、加入所有 Space；点击与拖动由 BubbleHostingView 直接处理
+/// （SwiftUI 内容区会吞掉 mouseDown，窗口原生 background dragging 无法生效），
+/// 位置持久化在 `AppDelegate` / `ScreenPlacementStore` 侧完成。
 final class BubblePanel: NSPanel {
     init(contentRect: NSRect) {
         super.init(
@@ -19,7 +20,7 @@ final class BubblePanel: NSPanel {
         backgroundColor = .clear
         hasShadow = false
         hidesOnDeactivate = false
-        isMovableByWindowBackground = true
+        isMovableByWindowBackground = false
         isReleasedWhenClosed = false
         animationBehavior = .none
     }
